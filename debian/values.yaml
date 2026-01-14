@@ -11,7 +11,7 @@ image:
   # This sets the pull policy for images.
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "13.3"
 
 # Override the default container command
 command:
@@ -161,6 +161,15 @@ autoscaling:
   maxReplicas: 100
   targetCPUUtilizationPercentage: 80
   # targetMemoryUtilizationPercentage: 80
+
+# Persistence configuration for data storage
+persistence:
+  enabled: false
+  # Storage class - leave empty to use default
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 1Gi
+  mountPath: /data
 
 # Additional volumes on the output Deployment definition.
 volumes:
